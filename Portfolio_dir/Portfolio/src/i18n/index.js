@@ -12,8 +12,6 @@ const messages = {
         },
         hero: {
             role: "Software / Web Developer",
-            text:
-                "I build modern web applications with Vue, Node.js, and a strong focus on usability.",
             contact: "Contact me",
             cv: "Download CV",
             caption: "Web Developer",
@@ -59,8 +57,6 @@ const messages = {
         },
         hero: {
             role: "Software- / Webentwickler",
-            text:
-                "Ich entwickle moderne Webanwendungen mit Vue, Node.js und einem starken Fokus auf Benutzerfreundlichkeit.",
             contact: "Kontaktier mich",
             cv: "Lebenslauf herunterladen",
             caption: "Webentwickler",
