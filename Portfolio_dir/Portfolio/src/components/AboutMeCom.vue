@@ -1,11 +1,12 @@
 <script setup lang="ts">
-const text = "I'm a web developer and student at HTL Rennweg. I love building clean, modern web interfaces and applications. " +
-    "My current focus is on Vue and Node.js, and I enjoy helping students improve how they learn with projects";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
+
 </script>
 
 <template>
-<h2>About Me</h2>
-  <span>{{text}}</span>
+<h2>{{t("about.title")}}</h2>
+  <span>{{t("about.text")}}</span>
 </template>
 
 <style scoped>

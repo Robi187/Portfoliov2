@@ -20,8 +20,8 @@ const avatarUrl = "https://placehold.co/300x380/png";
         <a :href="linkedinUrl" rel="noreferrer">LinkedIn</a>
       </p>
 
-      <button type="button">Contact me</button>
-      <button type="button">Download CV</button>
+      <button type="button">{{ t("hero.contact") }}</button>
+      <button type="button">{{ t("hero.cv") }}</button>
     </div>
 
     <div>

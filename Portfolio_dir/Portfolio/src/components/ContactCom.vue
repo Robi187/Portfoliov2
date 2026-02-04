@@ -2,7 +2,8 @@
 import {computed, reactive, ref} from "vue";
 import useVuelidate from '@vuelidate/core'
 import { required, email} from '@vuelidate/validators'
-
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 
 const form = reactive({
   name: '',
@@ -25,8 +26,8 @@ function send() {
 
 <template>
   <div>
-    <h2>Contact</h2>
-    <p>Feel free to reach out.</p>
+    <h2>{{t("contact.title")}}</h2>
+    <p>{{t("contact.text")}}</p>
 
     <div>
       <label for="name">Name</label>
@@ -35,7 +36,7 @@ function send() {
           v-model="form.name"
           @input="v$.name.$touch()"
       />
-      <p v-if="v$.name.$error">Firstname is required</p>
+      <p v-if="v$.name.$error">{{t("contact.nameError")}}</p>
     </div>
 
     <div>
@@ -45,7 +46,7 @@ function send() {
           v-model="form.email"
           @input="v$.email.$touch()"
       />
-      <p v-if="v$.email.$error">Email is required</p>
+      <p v-if="v$.email.$error">{{t("contact.emailError")}}</p>
     </div>
 
     <div>
@@ -55,10 +56,10 @@ function send() {
           v-model="form.message"
           @input="v$.message.$touch()"
       />
-      <p v-if="v$.message.$error">Write a Message</p>
+      <p v-if="v$.message.$error">{{t("contact.messageError")}}</p>
     </div>
 
-    <button :disabled="v$.$invalid" @click="send">Send message</button>
+    <button :disabled="v$.$invalid" @click="send">{{t("contact.send")}}</button>
   </div>
 </template>
 

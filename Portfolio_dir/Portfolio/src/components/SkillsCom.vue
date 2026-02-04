@@ -1,16 +1,15 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
+
 const skills = ["HTML", "CSS", "JavaScript", "Vue", "Node.js"];
 </script>
 
 <template>
   <section>
     <div>
-      <h2>Skills</h2>
-      <p>Technologies I use regularly</p>
-    </div>
-
-    <div>
-      <p>TECH STACK</p>
+      <h2>{{ t("skills.title") }}</h2>
+      <p>{{ t("skills.text") }}</p>
     </div>
 
     <div>

@@ -1,4 +1,7 @@
 <script setup>
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
+
 const textHTL =
     "Learning software engineering fundamentals with a strong emphasis on modern web technologies and project-based work.";
 
@@ -7,21 +10,21 @@ const textSacre = "Learning blabla Sacre Coeur"
 
 <template>
   <section>
-    <h2>Education</h2>
+    <h2>{{ t("education.title") }}</h2>
 
     <div>
       <p>HTL RENNWEG</p>
-      <p>since 2025</p>
+      <p>{{ t("education.since") }} 2025</p>
     </div>
 
-    <p>{{ textHTL }}</p>
+    <p>{{ t("education.textHTL") }}</p>
   </section>
   <section>
     <div>
       <p>Sacre Coeur Wien</p>
-      <p>from 2016-2022</p>
+      <p>{{ t("education.from") }} 2016-2022</p>
     </div>
-    <p>{{textSacre}}</p>
+    <p>{{t("education.textSacre")}}</p>
   </section>
 </template>
 

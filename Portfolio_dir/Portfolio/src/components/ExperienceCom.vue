@@ -1,17 +1,18 @@
 <script setup lang="ts">
-const textTickTack = "TickTack is a project where I help students study more effectively by improving how they manage and use their study time.";
+import { useI18n } from "vue-i18n";
+const { t } = useI18n();
 </script>
 
 <template>
   <section>
-    <h2>Experience</h2>
+    <h2>{{ t("experience.title") }}</h2>
 
     <div>
       <p>TickTack</p>
       <p>2025</p>
     </div>
 
-    <p>{{ textTickTack }}</p>
+    <p>{{ t("experience.textTickTack") }}</p>
   </section>
 </template>
 
