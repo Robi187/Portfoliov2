@@ -98,9 +98,11 @@ const skillLinks = {
 
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  grid-template-columns: repeat(5, 1fr);
   gap: var(--spacing-lg);
   max-width: 900px;
+  margin: 0 auto;
+  justify-items: center;
 }
 
 .skill-badge {
@@ -120,7 +122,10 @@ const skillLinks = {
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
-  min-height: 140px;
+  min-height: 180px;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  max-width: 180px;
   text-decoration: none;
 }
 
@@ -152,8 +157,8 @@ const skillLinks = {
 }
 
 .skill-icon {
-  width: 56px;
-  height: 56px;
+  width: 72px;
+  height: 72px;
   object-fit: contain;
   transition: all var(--transition-base);
   position: relative;

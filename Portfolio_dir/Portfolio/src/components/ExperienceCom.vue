@@ -9,12 +9,20 @@ const { t } = useI18n();
 
     <div class="experience-card">
       <div class="experience-header">
-        <h3 class="experience-company">TickTack</h3>
+        <h3 class="experience-company">Samariterbund Wien</h3>
         <span class="experience-year">2025</span>
       </div>
-
-      <p class="experience-description">{{ t("experience.textTickTack") }}</p>
+      <p class="experience-description">{{ t("experience.text") }}</p>
     </div>
+
+    <div class="experience-card">
+      <div class="experience-header">
+        <h3 class="experience-company">Samariterbund Wien</h3>
+        <span class="experience-year">2025</span>
+      </div>
+      <p class="experience-description">{{ t("experience.text") }}</p>
+    </div>
+    
   </section>
 </template>
 
@@ -53,6 +61,10 @@ const { t } = useI18n();
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
+}
+
+.experience-card + .experience-card {
+  margin-top: var(--spacing-xl);
 }
 
 .experience-card::before {

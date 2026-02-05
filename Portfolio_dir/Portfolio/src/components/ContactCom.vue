@@ -56,7 +56,7 @@ function send() {
         <p v-if="v$.email.$error" class="form-error">{{t("contact.emailError")}}</p>
       </div>
 
-      <div class="form-group">
+      <div class="form-group form-group-full">
         <label for="message" class="form-label">Message</label>
         <input
             id="message"
@@ -77,7 +77,7 @@ function send() {
 
 <style scoped>
 .contact-section {
-  max-width: 800px;
+  max-width: 900px;
   margin: 0 auto;
 }
 
@@ -120,10 +120,17 @@ function send() {
   padding: var(--spacing-2xl);
   box-shadow: var(--shadow-md);
   border: 1px solid var(--border-color);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing-lg);
 }
 
 .form-group {
-  margin-bottom: var(--spacing-lg);
+  margin-bottom: 0;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
 }
 
 .form-label {
@@ -220,8 +227,10 @@ function send() {
 }
 
 .btn-submit {
-  width: 100%;
-  margin-top: var(--spacing-md);
+  width: auto;
+  min-width: 180px;
+  justify-self: flex-end;
+  margin-top: 0;
 }
 
 @media (max-width: 768px) {
@@ -236,6 +245,12 @@ function send() {
 
   .contact-form {
     padding: var(--spacing-lg);
+    grid-template-columns: 1fr;
+  }
+
+  .btn-submit {
+    width: 100%;
+    justify-self: stretch;
   }
 }
 </style>

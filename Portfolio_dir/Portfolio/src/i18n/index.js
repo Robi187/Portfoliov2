@@ -34,7 +34,7 @@ const messages = {
         },
         experience: {
             title: "Experience",
-            textTickTack: "TickTack is a project where I help students study more effectively by improving how they manage and use their study time.",
+            text: "Samariterbund Vienna",
         },
         contact: {
             title: "Contact me!",
@@ -79,7 +79,7 @@ const messages = {
         },
         experience: {
             title: "Erfahrung",
-            textTickTack: "TickTack ist ein Projekt, bei dem ich Schülerinnen und Schüler dabei unterstütze, effektiver zu lernen, indem ich verbessere, wie sie ihre Lernzeit planen, verwalten und nutzen.",
+            text: "Samariterbund Wien",
         },
         contact: {
             title: "Kontaktier mich!",

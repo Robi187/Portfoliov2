@@ -4,8 +4,8 @@ import avatarUrl from "@/img/image.png";
 
 const { t } = useI18n();
 
-const githubUrl = "https://github.com/";
-const linkedinUrl = "https://www.linkedin.com/";
+const githubUrl = "https://github.com/Robi187";
+const linkedinUrl = "https://www.linkedin.com/in/robin-chouk%C3%A9r-2949633aa/";
 </script>
 
 <template>
@@ -50,7 +50,7 @@ const linkedinUrl = "https://www.linkedin.com/";
   align-items: center;
   max-width: 1400px;
   margin: 0 auto;
-  padding: var(--spacing-2xl) var(--spacing-lg);
+  padding: var(--spacing-xl) var(--spacing-lg);
   min-height: 80vh;
 }
 

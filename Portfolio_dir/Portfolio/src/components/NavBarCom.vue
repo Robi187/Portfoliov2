@@ -17,6 +17,7 @@ const items = [
 ];
 
 const activeSection = ref("hero");
+const isFloating = ref(false);
 
 function scrollTo(id){
   emit("go", id);
@@ -38,6 +39,9 @@ function updateActiveSection() {
       break;
     }
   }
+
+  // Navbar nur „floating“ darstellen, wenn gescrolled wurde
+  isFloating.value = window.scrollY > 0;
 }
 
 onMounted(() => {
@@ -51,8 +55,8 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <header class="navbar">
-    <img :src="logoUrl" alt="Logo" class="navbar-logo"/>
+  <header :class="['navbar', { 'navbar-floating': isFloating }]">
+    <img :src="logoUrl" alt="Logo" class="navbar-logo" @click="scrollTo('hero')" />
 
     <nav class="navbar-nav">
       <button
@@ -92,6 +96,11 @@ onUnmounted(() => {
   border-radius: var(--radius-xl);
   transition: all var(--transition-base);
   gap: var(--spacing-lg);
+}
+
+.navbar-floating {
+  top: 1rem;
+  border-radius: var(--radius-xl);
 }
 
 .navbar-logo {

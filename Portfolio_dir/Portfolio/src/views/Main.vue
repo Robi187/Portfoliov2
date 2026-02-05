@@ -20,7 +20,7 @@ function scrollTo(id: string) {
   <div id="about"><AboutMeCom /></div>
   <div id="skills"><SkillsCom /></div>
   <div id="education"><EducationCom /></div>
-  <div id="experience"><ExperienceCom /></div>
+  <div id="experience"><ExperienceCom /></div>  
   <div id="contact"><ContactCom /></div>
 </template>
 
