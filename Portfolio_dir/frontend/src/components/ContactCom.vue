@@ -227,10 +227,9 @@ function send() {
 }
 
 .btn-submit {
-  width: auto;
+  grid-column: 1 / -1;
+  justify-self: center;
   min-width: 180px;
-  justify-self: flex-end;
-  margin-top: 0;
 }
 
 @media (max-width: 768px) {
