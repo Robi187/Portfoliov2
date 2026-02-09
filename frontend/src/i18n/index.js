@@ -6,6 +6,7 @@ const messages = {
             hero: "Start",
             about: "About me",
             skills: "Skills",
+            projects: "Projects",
             education: "Education",
             experience: "Experience",
             contact: "Contact",
@@ -30,7 +31,7 @@ const messages = {
             since: "since",
             from: "from",
             textHTL: "Learning software engineering fundamentals with a strong emphasis on modern web technologies and project-based work.",
-            textSacre: "I gained a broad general education and strong language skills at Sacré Coeur Gymnasium in Vienna."
+            textSacre: "I gained a broad generxal education and strong language skills at Sacré Coeur Gymnasium in Vienna."
         },
         experience: {
             title: "Experience",
@@ -38,7 +39,7 @@ const messages = {
         },
         contact: {
             title: "Contact me!",
-            text: "fell free to reach out",
+            text: "feel free to reach out",
             message: "Message",
             nameError: "Please provide your name",
             emailError: "Please provide your email address",
@@ -51,6 +52,7 @@ const messages = {
             hero: "Start",
             about: "Über mich",
             skills: "Skills",
+            projects: "Projekte",
             education: "Ausbildung",
             experience: "Erfahrung",
             contact: "Kontakt",

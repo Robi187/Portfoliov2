@@ -2,59 +2,73 @@
 import { useI18n } from "vue-i18n";
 const { t } = useI18n();
 
-const skills = ["HTML", "CSS", "JavaScript", "Vue", "Node.js"];
-
-// Icon URLs von CDN für bessere Qualität
-const skillIcons = {
-  "HTML": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",
-  "CSS": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
-  "JavaScript": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg",
-  "Vue": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",
-  "Node.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg"
-};
-
-const skillColors = {
-  "HTML": "#E34F26",
-  "CSS": "#1572B6",
-  "JavaScript": "#F7DF1E",
-  "Vue": "#4FC08D",
-  "Node.js": "#339933"
-};
-
-const skillLinks = {
-  "HTML": "https://developer.mozilla.org/de/docs/Web/HTML",
-  "CSS": "https://developer.mozilla.org/de/docs/Web/CSS",
-  "JavaScript": "https://developer.mozilla.org/de/docs/Web/JavaScript",
-  "Vue": "https://vuejs.org/",
-  "Node.js": "https://nodejs.org/"
-};
+const categories = [
+  {
+    key: "frontend",
+    skills: [
+      { name: "HTML",       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg",       url: "https://developer.mozilla.org/en-US/docs/Web/HTML" },
+      { name: "CSS",        icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",          url: "https://developer.mozilla.org/en-US/docs/Web/CSS" },
+      { name: "JavaScript", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg", url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript" },
+      { name: "Vue.js",     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg",       url: "https://vuejs.org/" },
+    ],
+  },
+  {
+    key: "backend",
+    skills: [
+      { name: "Node.js", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg", url: "https://nodejs.org/" },
+      { name: "PHP",     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",       url: "https://www.php.net/" },
+      { name: "Java",    icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg",     url: "https://www.java.com/" },
+      { name: "Python",  icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg", url: "https://www.python.org/" },
+      { name: "MySQL",   icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg",   url: "https://www.mysql.com/" },
+    ],
+  },
+  {
+    key: "devops",
+    skills: [
+      { name: "Linux",  icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg",   url: "https://www.linux.org/" },
+      { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg", url: "https://www.docker.com/" },
+    ],
+  },
+  {
+    key: "tools",
+    skills: [
+      { name: "Git",       icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",           url: "https://git-scm.com/" },
+    ],
+  },
+  {
+    key: "cms",
+    skills: [
+      { name: "WordPress", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/wordpress/wordpress-plain.svg",     url: "https://wordpress.org/" },
+      { name: "TYPO3",     icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typo3/typo3-original.svg",          url: "https://typo3.org/" },
+    ],
+  },
+];
 </script>
 
 <template>
   <section class="skills-section">
-    <div class="skills-header">
-      <h2 class="section-title">{{ t("skills.title") }}</h2>
-      <p class="skills-description">{{ t("skills.text") }}</p>
-    </div>
+    <h2 class="section-title">{{ t("skills.title") }}</h2>
+    <p class="section-subtitle">{{ t("skills.text") }}</p>
 
-    <div class="skills-grid">
-      <a 
-        v-for="s in skills" 
-        :key="s" 
-        :href="skillLinks[s]"
-        target="_blank"
-        rel="noreferrer"
-        class="skill-badge"
-        :style="{ '--skill-color': skillColors[s] }"
-      >
-        <img 
-          v-if="skillIcons[s]" 
-          :src="skillIcons[s]" 
-          :alt="s + ' icon'"
-          class="skill-icon"
-        />
-        <span class="skill-name">{{ s }}</span>
-      </a>
+    <div class="skills-categories">
+      <div v-for="cat in categories" :key="cat.key" class="category">
+        <h3 class="category-label">{{ cat.key }}</h3>
+        <div class="category-grid">
+          <a
+              v-for="s in cat.skills"
+              :key="s.name"
+              :href="s.url"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="skill-badge"
+          >
+            <div class="skill-icon-wrapper">
+              <img :src="s.icon" :alt="s.name" class="skill-icon" />
+            </div>
+            <span class="skill-name">{{ s.name }}</span>
+          </a>
+        </div>
+      </div>
     </div>
   </section>
 </template>
@@ -63,46 +77,59 @@ const skillLinks = {
 .skills-section {
   max-width: 1400px;
   margin: 0 auto;
-}
-
-.skills-header {
-  margin-bottom: var(--spacing-xl);
+  text-align: center;
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
   position: relative;
+  display: inline-block;
   padding-bottom: var(--spacing-sm);
+  letter-spacing: -0.02em;
 }
 
 .section-title::after {
   content: '';
   position: absolute;
   bottom: 0;
-  left: 0;
-  width: 60px;
-  height: 3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48px;
+  height: 2.5px;
   background: var(--accent-primary);
   border-radius: 2px;
 }
 
-.skills-description {
-  font-size: 1.125rem;
-  color: var(--text-secondary);
-  line-height: 1.8;
-  max-width: 700px;
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-2xl);
+  letter-spacing: 0.01em;
 }
 
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: var(--spacing-lg);
-  max-width: 900px;
-  margin: 0 auto;
-  justify-items: center;
+.skills-categories {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-2xl);
+}
+
+.category-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--accent-primary);
+  margin-bottom: var(--spacing-md);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.category-grid {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
 }
 
 .skill-badge {
@@ -110,122 +137,140 @@ const skillLinks = {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: var(--spacing-sm);
-  padding: var(--spacing-lg) var(--spacing-md);
+  gap: 1rem;
+  width: 160px;
+  height: 160px;
   background: var(--bg-card);
-  border: 2px solid var(--border-color);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-xl);
-  color: var(--text-primary);
-  font-size: 1rem;
-  font-weight: 600;
-  cursor: pointer;
   transition: all var(--transition-base);
+  cursor: pointer;
   position: relative;
   overflow: hidden;
-  min-height: 180px;
-  aspect-ratio: 1 / 1;
-  width: 100%;
-  max-width: 180px;
   text-decoration: none;
+  color: inherit;
 }
 
 .skill-badge::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(135deg, var(--skill-color, var(--accent-primary)) 0%, transparent 100%);
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(74, 158, 255, 0.06), transparent 70%);
   opacity: 0;
   transition: opacity var(--transition-base);
-  z-index: 0;
-}
-
-.skill-badge::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(74, 158, 255, 0.1);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s ease, height 0.6s ease;
-  z-index: 0;
-}
-
-.skill-icon {
-  width: 72px;
-  height: 72px;
-  object-fit: contain;
-  transition: all var(--transition-base);
-  position: relative;
-  z-index: 1;
-  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.3));
-  pointer-events: none;
-}
-
-.skill-name {
-  position: relative;
-  z-index: 1;
-  transition: color var(--transition-base);
 }
 
 .skill-badge:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
   background: var(--bg-card-hover);
-  border-color: var(--skill-color, var(--accent-primary));
-  transform: translateY(-4px) scale(1.02);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(74, 158, 255, 0.1);
 }
 
 .skill-badge:hover::before {
-  opacity: 0.1;
+  opacity: 1;
 }
 
-.skill-badge:hover::after {
-  width: 200px;
-  height: 200px;
+.skill-icon-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: rgba(74, 158, 255, 0.06);
+  transition: all var(--transition-base);
+}
+
+.skill-badge:hover .skill-icon-wrapper {
+  background: rgba(74, 158, 255, 0.12);
+  transform: scale(1.08);
+}
+
+.skill-icon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  pointer-events: none;
+  transition: filter var(--transition-base);
 }
 
 .skill-badge:hover .skill-icon {
-  transform: scale(1.1) rotate(5deg);
-  filter: drop-shadow(0 4px 8px rgba(74, 158, 255, 0.3));
+  filter: drop-shadow(0 0 6px rgba(74, 158, 255, 0.3));
+}
+
+.skill-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-base);
 }
 
 .skill-badge:hover .skill-name {
-  color: var(--skill-color, var(--accent-primary));
-}
-
-.skill-badge:active {
-  transform: translateY(-2px) scale(1);
+  color: var(--text-primary);
 }
 
 @media (max-width: 768px) {
-
   .section-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
-  .skills-description {
-    font-size: 1rem;
+  .section-subtitle {
+    font-size: 0.9rem;
   }
 
-  .skills-grid {
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
-    gap: var(--spacing-md);
+  .category-label {
+    font-size: 0.75rem;
   }
 
   .skill-badge {
-    font-size: 0.9rem;
-    padding: var(--spacing-md);
-    min-height: 120px;
+    width: 135px;
+    height: 135px;
+  }
+
+  .skill-icon-wrapper {
+    width: 54px;
+    height: 54px;
   }
 
   .skill-icon {
-    width: 48px;
-    height: 48px;
+    width: 34px;
+    height: 34px;
+  }
+
+  .skill-name {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .category-grid {
+    gap: 0.75rem;
+  }
+
+  .skill-badge {
+    width: 110px;
+    height: 110px;
+    gap: 0.6rem;
+    border-radius: var(--radius-lg);
+  }
+
+  .skill-icon-wrapper {
+    width: 44px;
+    height: 44px;
+  }
+
+  .skill-icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .skill-name {
+    font-size: 0.7rem;
   }
 }
 </style>

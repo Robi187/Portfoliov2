@@ -5,19 +5,19 @@ import { required, email} from '@vuelidate/validators'
 import { useI18n } from "vue-i18n";
 const { t } = useI18n();
 
-let form = reactive({
+const form = reactive({
   name: '',
   email: '',
   message: ''
-})
+});
 
 const rules = computed(() => ({
   name: { required },
   email: {required, email},
   message: {required}
-}))
+}));
 
-const v$ = useVuelidate(rules, form)
+const v$ = useVuelidate(rules, form);
 
 async function send() {
   console.log(form.name, form.email, form.message);
@@ -26,9 +26,11 @@ async function send() {
     method: "POST",
     headers: {"Content-Type": "application/json"},
     body: JSON.stringify(form),
-  })
-  form = {};
-  window.location.reload()
+  });
+  form.name = '';
+  form.email = '';
+  form.message = '';
+  window.location.reload();
 }
 </script>
 
@@ -85,7 +87,7 @@ async function send() {
 
 <style scoped>
 .contact-section {
-  max-width: 900px;
+  max-width: 800px;
   margin: 0 auto;
 }
 
@@ -95,13 +97,14 @@ async function send() {
 }
 
 .section-title {
-  font-size: 2.5rem;
+  font-size: 2.25rem;
   font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: var(--spacing-md);
+  margin-bottom: var(--spacing-sm);
   position: relative;
   padding-bottom: var(--spacing-sm);
   display: inline-block;
+  letter-spacing: -0.02em;
 }
 
 .section-title::after {
@@ -110,16 +113,16 @@ async function send() {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 60px;
-  height: 3px;
+  width: 48px;
+  height: 2.5px;
   background: var(--accent-primary);
   border-radius: 2px;
 }
 
 .contact-description {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
-  line-height: 1.8;
+  line-height: 1.7;
 }
 
 .contact-form {
@@ -130,7 +133,12 @@ async function send() {
   border: 1px solid var(--border-color);
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--spacing-lg);
+  gap: var(--spacing-md);
+  transition: border-color var(--transition-slow);
+}
+
+.contact-form:focus-within {
+  border-color: var(--border-hover);
 }
 
 .form-group {
@@ -143,20 +151,21 @@ async function send() {
 
 .form-label {
   display: block;
-  font-size: 1rem;
+  font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-primary);
-  margin-bottom: var(--spacing-xs);
+  color: var(--text-secondary);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
 }
 
 .form-input {
   width: 100%;
-  padding: var(--spacing-sm) var(--spacing-md);
+  padding: 0.7rem 0.9rem;
   background: var(--bg-secondary);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-md);
   color: var(--text-primary);
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-family: inherit;
   transition: all var(--transition-base);
 }
@@ -167,14 +176,13 @@ async function send() {
 
 .form-input:hover {
   border-color: var(--border-hover);
-  background: var(--bg-card);
 }
 
 .form-input:focus {
   outline: none;
   border-color: var(--accent-primary);
-  background: var(--bg-card);
-  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.1);
+  background: var(--bg-card-hover);
+  box-shadow: 0 0 0 3px rgba(74, 158, 255, 0.08);
 }
 
 .form-input-error {
@@ -183,53 +191,54 @@ async function send() {
 
 .form-input-error:focus {
   border-color: var(--error);
-  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.1);
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.08);
 }
 
 .form-error {
-  margin-top: var(--spacing-xs);
-  font-size: 0.875rem;
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
   color: var(--error);
   display: flex;
   align-items: center;
-  gap: var(--spacing-xs);
+  gap: 0.3rem;
 }
 
 .form-error::before {
   content: '⚠';
-  font-size: 1rem;
+  font-size: 0.85rem;
 }
 
 .btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding: 0.7rem 1.6rem;
   border: none;
   border-radius: var(--radius-lg);
-  font-size: 1rem;
+  font-size: 0.925rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
+  letter-spacing: 0.01em;
 }
 
 .btn-primary {
   background: var(--accent-primary);
   color: white;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 2px 12px rgba(74, 158, 255, 0.25);
 }
 
 .btn-primary:hover:not(:disabled) {
   background: var(--accent-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 4px 20px rgba(74, 158, 255, 0.35);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active:not(:disabled) {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.4;
   cursor: not-allowed;
   transform: none !important;
 }
@@ -237,27 +246,44 @@ async function send() {
 .btn-submit {
   grid-column: 1 / -1;
   justify-self: center;
-  min-width: 180px;
+  min-width: 200px;
+  margin-top: var(--spacing-xs);
 }
 
 @media (max-width: 768px) {
-
   .section-title {
-    font-size: 2rem;
+    font-size: 1.75rem;
   }
 
   .contact-description {
-    font-size: 1rem;
+    font-size: 0.95rem;
   }
 
   .contact-form {
-    padding: var(--spacing-lg);
+    padding: var(--spacing-lg) var(--spacing-md);
     grid-template-columns: 1fr;
   }
 
   .btn-submit {
     width: 100%;
     justify-self: stretch;
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .section-title {
+    font-size: 1.5rem;
+  }
+
+  .contact-form {
+    padding: var(--spacing-md) var(--spacing-sm);
+    border-radius: var(--radius-lg);
+  }
+
+  .form-input {
+    padding: 0.65rem 0.75rem;
+    font-size: 0.9rem;
   }
 }
 </style>

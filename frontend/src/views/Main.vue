@@ -6,6 +6,8 @@ import SkillsCom from "@/components/SkillsCom.vue";
 import EducationCom from "@/components/EducationCom.vue";
 import ExperienceCom from "@/components/ExperienceCom.vue";
 import ContactCom from "@/components/ContactCom.vue";
+import ImpressumCom from "@/components/ImpressumCom.vue";
+import ProjektsCom from "@/components/ProjektsCom.vue";
 
 function scrollTo(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
@@ -21,16 +23,19 @@ function scrollTo(id: string) {
   </div>
   <div id="about"><AboutMeCom /></div>
   <div id="skills"><SkillsCom /></div>
+  <div id="projects"><ProjektsCom /></div>
   <div id="education"><EducationCom /></div>
-  <div id="experience"><ExperienceCom /></div>  
+  <div id="experience"><ExperienceCom /></div>
   <div id="contact"><ContactCom /></div>
+  <ImpressumCom />
+
 </template>
 
 <style scoped>
 #hero {
-  scroll-margin-top: 100px;
-  padding: var(--spacing-2xl) var(--spacing-md) var(--spacing-lg);
-  animation: fadeInUp 0.6s ease-out;
+  scroll-margin-top: 80px;
+  padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-lg);
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 #about,
@@ -38,15 +43,15 @@ function scrollTo(id: string) {
 #education,
 #experience,
 #contact {
-  scroll-margin-top: 100px;
-  padding: var(--spacing-lg) var(--spacing-md);
-  animation: fadeInUp 0.6s ease-out;
+  scroll-margin-top: 80px;
+  padding: var(--spacing-xl) var(--spacing-lg);
+  animation: fadeInUp 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -56,8 +61,8 @@ function scrollTo(id: string) {
 
 @media (max-width: 768px) {
   #hero {
-    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-md);
-    scroll-margin-top: 120px;
+    padding: var(--spacing-lg) var(--spacing-sm) var(--spacing-md);
+    scroll-margin-top: 100px;
   }
 
   #about,
@@ -66,7 +71,23 @@ function scrollTo(id: string) {
   #experience,
   #contact {
     padding: var(--spacing-md) var(--spacing-sm);
-    scroll-margin-top: 120px;
+    scroll-margin-top: 100px;
+  }
+}
+
+@media (max-width: 480px) {
+  #hero {
+    padding: var(--spacing-md) 0.6rem var(--spacing-sm);
+    scroll-margin-top: 90px;
+  }
+
+  #about,
+  #skills,
+  #education,
+  #experience,
+  #contact {
+    padding: var(--spacing-sm) 0.6rem;
+    scroll-margin-top: 90px;
   }
 }
 </style>

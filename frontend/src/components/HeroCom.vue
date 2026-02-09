@@ -2,13 +2,11 @@
 import { useI18n } from "vue-i18n";
 import avatarUrl from "@/img/image.png";
 
+const emit = defineEmits(["go"]);
 const { t } = useI18n();
 
 const githubUrl = "https://github.com/Robi187";
 const linkedinUrl = "https://www.linkedin.com/in/robin-chouk%C3%A9r-2949633aa/";
-
-const emit = defineEmits(["go"]);
-
 </script>
 
 <template>
@@ -65,52 +63,55 @@ const emit = defineEmits(["go"]);
 .hero-content {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 
 .hero-title {
   font-size: 3.5rem;
-  font-weight: 700;
+  font-weight: 800;
   color: var(--text-primary);
-  line-height: 1.2;
-  margin-bottom: var(--spacing-sm);
-  background: linear-gradient(135deg, var(--text-primary) 0%, var(--accent-primary) 100%);
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  margin-bottom: 0.25rem;
+  background: linear-gradient(135deg, var(--text-primary) 30%, var(--accent-primary) 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .hero-role {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   color: var(--accent-primary);
   font-weight: 500;
-  margin-bottom: var(--spacing-sm);
+  margin-bottom: var(--spacing-xs);
+  letter-spacing: 0.02em;
+  opacity: 0.9;
 }
 
 .hero-text {
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   color: var(--text-secondary);
-  line-height: 1.8;
-  max-width: 600px;
+  line-height: 1.7;
+  max-width: 560px;
 }
 
 .hero-links {
   display: flex;
   align-items: center;
-  gap: var(--spacing-md);
-  margin: var(--spacing-md) 0;
+  gap: 0.75rem;
+  margin: var(--spacing-sm) 0;
 }
 
 .social-link {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  color: var(--text-secondary);
+  width: 42px;
+  height: 42px;
+  color: var(--text-muted);
   text-decoration: none;
   background: var(--bg-card);
-  border: 2px solid var(--border-color);
+  border: 1.5px solid var(--border-color);
   border-radius: var(--radius-lg);
   transition: all var(--transition-base);
   position: relative;
@@ -130,77 +131,81 @@ const emit = defineEmits(["go"]);
 }
 
 .social-icon {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   position: relative;
   z-index: 1;
-  transition: transform var(--transition-base);
+  transition: all var(--transition-base);
 }
 
 .social-link:hover {
-  border-color: var(--accent-primary);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  border-color: rgba(74, 158, 255, 0.35);
+  box-shadow: 0 4px 16px rgba(74, 158, 255, 0.12);
 }
 
 .social-link:hover::before {
-  opacity: 0.1;
+  opacity: 0.08;
 }
 
 .social-link:hover .social-icon {
   color: var(--accent-primary);
-  transform: scale(1.1);
+  transform: scale(1.08);
+}
+
+.social-link:active {
+  transform: scale(0.95);
 }
 
 .hero-actions {
   display: flex;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
   margin-top: var(--spacing-md);
   flex-wrap: wrap;
 }
 
 .btn {
-  padding: var(--spacing-sm) var(--spacing-lg);
+  padding: 0.7rem 1.6rem;
   border: none;
   border-radius: var(--radius-lg);
-  font-size: 1rem;
+  font-size: 0.925rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-base);
   position: relative;
   overflow: hidden;
+  letter-spacing: 0.01em;
 }
 
 .btn-primary {
   background: var(--accent-primary);
   color: white;
-  box-shadow: var(--shadow-md);
+  box-shadow: 0 2px 12px rgba(74, 158, 255, 0.25);
 }
 
 .btn-primary:hover {
   background: var(--accent-primary-hover);
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-lg);
+  box-shadow: 0 4px 20px rgba(74, 158, 255, 0.35);
+  transform: translateY(-1px);
 }
 
 .btn-primary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-secondary {
   background: transparent;
   color: var(--accent-primary);
-  border: 2px solid var(--accent-primary);
+  border: 1.5px solid rgba(74, 158, 255, 0.35);
 }
 
 .btn-secondary:hover {
-  background: var(--accent-primary);
-  color: white;
-  transform: translateY(-2px);
+  background: rgba(74, 158, 255, 0.08);
+  border-color: rgba(74, 158, 255, 0.5);
+  transform: translateY(-1px);
 }
 
 .btn-secondary:active {
-  transform: translateY(0);
+  transform: translateY(0) scale(0.98);
 }
 
 .btn:disabled {
@@ -213,17 +218,17 @@ const emit = defineEmits(["go"]);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: var(--spacing-md);
+  gap: var(--spacing-sm);
 }
 
 .hero-image-container {
   position: relative;
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-card-hover) 100%);
-  padding: var(--spacing-xs);
-  transition: all var(--transition-base);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.3);
+  background: var(--bg-card);
+  padding: 5px;
+  transition: all var(--transition-slow);
 }
 
 .hero-image-container::before {
@@ -233,14 +238,14 @@ const emit = defineEmits(["go"]);
   left: -50%;
   width: 200%;
   height: 200%;
-  background: linear-gradient(45deg, transparent, rgba(74, 158, 255, 0.1), transparent);
+  background: linear-gradient(45deg, transparent, rgba(74, 158, 255, 0.08), transparent);
   transform: rotate(45deg);
   transition: all var(--transition-slow);
   z-index: 0;
 }
 
 .hero-image-container:hover::before {
-  animation: shimmer 2s infinite;
+  animation: shimmer 2.5s ease-in-out infinite;
 }
 
 @keyframes shimmer {
@@ -254,29 +259,30 @@ const emit = defineEmits(["go"]);
 
 .hero-image {
   width: 100%;
-  max-width: 300px;
+  max-width: 280px;
   height: auto;
   display: block;
-  border-radius: var(--radius-lg);
+  border-radius: calc(var(--radius-xl) - 3px);
   transition: transform var(--transition-slow);
   position: relative;
   z-index: 1;
 }
 
 .hero-image-container:hover .hero-image {
-  transform: scale(1.05);
+  transform: scale(1.03);
 }
 
 .hero-image-container:hover {
-  box-shadow: 0 12px 40px rgba(74, 158, 255, 0.2);
-  transform: translateY(-4px);
+  box-shadow: 0 12px 48px rgba(74, 158, 255, 0.12), 0 8px 32px rgba(0, 0, 0, 0.3);
+  transform: translateY(-3px);
 }
 
 .hero-caption {
   color: var(--text-muted);
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-style: italic;
   text-align: center;
+  opacity: 0.7;
 }
 
 @media (max-width: 968px) {
@@ -285,7 +291,7 @@ const emit = defineEmits(["go"]);
     text-align: center;
     gap: var(--spacing-xl);
     min-height: auto;
-    padding: var(--spacing-xl) var(--spacing-md);
+    padding: var(--spacing-lg) var(--spacing-md);
   }
 
   .hero-title {
@@ -293,7 +299,7 @@ const emit = defineEmits(["go"]);
   }
 
   .hero-role {
-    font-size: 1.25rem;
+    font-size: 1.1rem;
   }
 
   .hero-text {
@@ -305,14 +311,31 @@ const emit = defineEmits(["go"]);
     justify-content: center;
   }
 
+  .hero-links {
+    justify-content: center;
+  }
+
   .hero-image-wrapper {
     order: -1;
+  }
+
+  .hero-image {
+    max-width: 220px;
   }
 }
 
 @media (max-width: 480px) {
+  .hero-container {
+    padding: var(--spacing-md) var(--spacing-sm);
+    gap: var(--spacing-lg);
+  }
+
   .hero-title {
-    font-size: 2rem;
+    font-size: 1.85rem;
+  }
+
+  .hero-role {
+    font-size: 1rem;
   }
 
   .hero-actions {
@@ -322,6 +345,22 @@ const emit = defineEmits(["go"]);
 
   .btn {
     width: 100%;
+    text-align: center;
+    padding: 0.75rem 1.2rem;
+  }
+
+  .hero-image {
+    max-width: 180px;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-title {
+    font-size: 1.6rem;
+  }
+
+  .hero-role {
+    font-size: 0.9rem;
   }
 }
 </style>

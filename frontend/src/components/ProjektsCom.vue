@@ -1,27 +1,5 @@
 <script setup>
-const projects = [
-  {
-    title: "Portfolio Website",
-    role: "Frontend Development",
-    tech: ["Vue 3", "TypeScript", "Vite"],
-    description:
-      "Modernes, responsives Portfolio mit Dark-Navy-Theme, Smooth-Scrolling und i18n-Unterstützung.",
-  },
-  {
-    title: "UI Component Library",
-    role: "Design & Implementation",
-    tech: ["Vue 3", "Storybook", "SCSS"],
-    description:
-      "Wiederverwendbare UI-Komponenten mit Fokus auf Accessibility, Konsistenz und Dark-Mode-Design.",
-  },
-  {
-    title: "Fullstack Lernprojekt",
-    role: "Fullstack Basics",
-    tech: ["Node.js", "Express", "MongoDB"],
-    description:
-      "Kleines Lernprojekt mit REST-API, Auth-Flow und einer einfachen Vue-Frontend-Anbindung.",
-  },
-];
+
 </script>
 
 <template>

@@ -50,3 +50,5 @@ app.post("/api/contact", async (req, res) => {
 app.listen(process.env.PORT || 3001, () => {
     console.log("Backend läuft auf Port 3001");
 });
+
+console.log(process.env.PORT)
