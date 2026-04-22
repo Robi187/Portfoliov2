@@ -31,6 +31,7 @@ async function send() {
   form.email = '';
   form.message = '';
   window.location.reload();
+  alert(t("contact.alert"))
 }
 </script>
 

@@ -45,7 +45,9 @@ const messages = {
             emailError: "Please provide your email address",
             messageError: "Write a Message",
             send: "send message",
+            alert:"Message succesfully send",
         },
+        projects: { description: "A selection of projects showcasing my current skills and focus on clean UI design." },
     },
     de: {
         nav: {
@@ -91,7 +93,9 @@ const messages = {
             emailError: "bitte gebe deine Email an",
             messageError: "schreibe eine Nachricht",
             send: "Nachricht senden",
+            alert:"Nachricht wurde erfolgreich gesendet",
         },
+        projects: { description: "Eine Auswahl an Projekten, die meinen aktuellen Skill-Stand zeigen." },
     },
 };
 

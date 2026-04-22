@@ -18,7 +18,7 @@ const { t } = useI18n();
     <div class="experience-card">
       <div class="experience-header">
         <h3 class="experience-company">Samariterbund Wien</h3>
-        <span class="experience-year">2025</span>
+        <span class="experience-year">2024</span>
       </div>
       <p class="experience-description">{{ t("experience.text") }}</p>
     </div>
